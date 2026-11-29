@@ -26,6 +26,7 @@
           if [ "$1" = on ]; then
             sudo cp ${edid}/lib/firmware/edid/Sunshine.bin "$hdmi/edid_override"
             plug on
+            sleep 2
           else
             pkill -f "reaper SteamLaunch" || true
             ${steam} -ifrunning steam://close/bigpicture || true
