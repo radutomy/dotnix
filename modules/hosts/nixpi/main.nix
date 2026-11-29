@@ -22,7 +22,7 @@ in
       ]
       ++ inputs.nixpkgs.lib.optionals (name == "nixpi-qs") [
         self.modules.nixos.radio-tailscale-pi
-        { virtualisation.docker.enable = true; }
+        self.modules.nixos.atakserver
       ];
     }
   );
