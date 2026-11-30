@@ -23,6 +23,8 @@ _: {
         (deflayermap (mouse)
           mlft pp
           mrgt next
+          mbck voldwn
+          mfwd volu
         )
 
         (deflayermap (game)
