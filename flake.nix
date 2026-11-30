@@ -4,6 +4,11 @@
     import-tree.url = "github:denful/import-tree";
     preservation.url = "github:nix-community/preservation";
 
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixflix = {
       url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
