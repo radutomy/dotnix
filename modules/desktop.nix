@@ -3,7 +3,6 @@
 let
   nixosImports = [
     self.modules.nixos.base
-    self.modules.nixos.sshc
     self.modules.nixos.preservation
     self.modules.nixos.dev
     self.modules.nixos.cosmic
@@ -93,6 +92,7 @@ in
   flake.modules.homeManager.desktop = { pkgs, ... }: {
     imports = homeImports;
     home.packages = homePackages pkgs;
+    systemd.user.sessionVariables.SSH_AUTH_SOCK = "$HOME/.bitwarden-ssh-agent.sock";
 
     xdg.userDirs = {
       enable = true;

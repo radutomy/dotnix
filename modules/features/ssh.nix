@@ -10,18 +10,7 @@ _: {
     ];
   };
 
-  flake.modules.nixos.sshc = { config, ... }: {
-    environment.sessionVariables.SSH_AUTH_SOCK = "${config.users.users.radu.home}/.bitwarden-ssh-agent.sock";
-  };
-
   flake.modules.homeManager.ssh = {
-    programs.fish.interactiveShellInit = ''
-      if set -q SSH_CONNECTION SSH_AUTH_SOCK; and not set -q TMUX; and test "$SSH_AUTH_SOCK" != ~/.ssh/forwarded-agent
-        ln -sfn "$SSH_AUTH_SOCK" ~/.ssh/forwarded-agent
-        set -gx SSH_AUTH_SOCK ~/.ssh/forwarded-agent
-      end
-    '';
-
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
@@ -32,14 +21,11 @@ _: {
           ConnectTimeout = 10;
           LogLevel = "ERROR";
         };
-        nas = {
+        "nas nixpi*" = {
           User = "root";
           ForwardAgent = true;
         };
-        "nixpi*" = {
-          User = "root";
-          ForwardAgent = true;
-        };
+        nixqs.ForwardAgent = true;
       };
     };
   };
