@@ -37,7 +37,7 @@ nix run --refresh github:radutomy/dotnix#nixpi-image -- <hostname> <wifi-ssid> <
 nix run --refresh github:radutomy/dotnix#nixpi-image -- nixpi IoT 'ihavenoidea' /dev/sda
 ```
 
-The `nixpi-qs` image pulls and starts the `atakserver` container once it has internet access.
+The `nixpi-qs` image pulls and starts the `atakserver` container once it has internet access
 TAK clients connect over TCP at `192.168.0.80:8088` with authentication and
 certificate enrollment off. Keep that LAN address reserved for `nixpi-qs`.
 Back up the `golangtakserver-data` Docker volume to keep server data across a reflash.
