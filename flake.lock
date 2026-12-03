@@ -148,11 +148,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796206379,
-        "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "295f61acff826eaff102259e13a929d6d35bea12",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
@@ -265,11 +265,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1796069439,
-        "narHash": "sha256-2LoXbp8VUZk3zm6yV4ZFMXQeYJjc7l6IXbk4lK5LjG0=",
+        "lastModified": 1796271387,
+        "narHash": "sha256-2S3TS3RBLxy7pzX/aSu0qNmAv73wI/RZYbXiz0XK1Nk=",
         "owner": "kiriwalawren",
         "repo": "nixflix",
-        "rev": "8bc315b792d19962fcb51f99b2ae2259a5062d4e",
+        "rev": "4d67fdcc28dc2f592adebbd1544c8e9322d1bb0e",
         "type": "github"
       },
       "original": {
