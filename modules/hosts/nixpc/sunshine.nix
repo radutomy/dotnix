@@ -8,36 +8,25 @@
     }:
     let
       steam = lib.getExe config.programs.steam.package;
-      edid = pkgs.edid-generator.overrideAttrs {
-        clean = true;
-        modelines = ''
-          Modeline "Sunshine" 594.00 3840 4016 4104 4400 2160 2168 2178 2250 +hsync +vsync
-        '';
-      };
       tv = pkgs.writeShellApplication {
         name = "sunshine-tv";
+        runtimeInputs = [ pkgs.cosmic-randr ];
         text = ''
-          hdmi=/sys/kernel/debug/dri/0000:03:00.0/HDMI-A-1
-          plug() {
-            echo "$1" | sudo tee "$hdmi/force" > /dev/null
-            echo 1 | sudo tee "$hdmi/trigger_hotplug" > /dev/null
-          }
-
           if [ "$1" = on ]; then
-            sudo cp ${edid}/lib/firmware/edid/Sunshine.bin "$hdmi/edid_override"
-            plug on
-            sleep 2
+            cosmic-randr mode DP-1 2848 1600
           else
             pkill -f "reaper SteamLaunch" || true
             ${steam} -ifrunning steam://close/bigpicture || true
-            sleep 2
-            plug off
+            cosmic-randr mode DP-1 3840 1600 --refresh 175
           fi
         '';
       };
     in
     {
       imports = [ self.modules.nixos.sunshine ];
+
+      # The LG has no 16:9 mode, so have the kernel add one
+      boot.kernelParams = [ "video=DP-1:2848x1600R@60" ];
 
       services.sunshine = {
         openFirewall = true;
@@ -55,7 +44,7 @@
                 undo = "${lib.getExe tv} off";
               }
             ];
-            detached = [ "${lib.getExe' pkgs.util-linux "setsid"} ${steam} steam://open/bigpicture" ];
+            detached = [ "${steam} steam://open/bigpicture" ];
           }
         ];
       };

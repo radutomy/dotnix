@@ -69,7 +69,8 @@ _: {
           esc power
           g (layer-switch game)
           b (layer-switch base)
-          left f24
+          left f24 ;; COSMIC: cycle audio output
+          m S-f24 ;; COSMIC: quit TV stream (F13-F23 are media keys in gb)
         )
       '';
     };
