@@ -25,6 +25,14 @@ _: {
             action.PasteFrom = "Clipboard";
           }
           {
+            key = "v";
+            mods = "CTRL|SHIFT";
+            action.SendKey = {
+              key = "F12";
+              mods = "CTRL|ALT";
+            };
+          }
+          {
             key = "=";
             mods = "CTRL";
             action = "IncreaseFontSize";
