@@ -103,7 +103,7 @@ in
       music = null;
       pictures = null;
       projects = null;
-      publicShare = "/run/user/1000/gvfs/sftp:host=nas,user=root/gdrive";
+      publicShare = null;
       templates = null;
       videos = null;
     };

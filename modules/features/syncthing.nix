@@ -32,7 +32,10 @@ _: {
 
     preservation.preserveAt."/persistent".users.radu.directories = [
       ".config/syncthing"
-      "assets"
+      {
+        directory = "assets";
+        mountOptions = [ "x-gvfs-hide" ];
+      }
       ".local/share/games"
     ];
   };

@@ -47,12 +47,18 @@
         ".local/share/zoxide"
         ".vite-plugin-mkcert"
 
-        # User Data
-        "dotnix"
-        "src"
+        # User data, hidden from COSMIC Files
+        {
+          directory = "dotnix";
+          mountOptions = [ "x-gvfs-hide" ];
+        }
+        {
+          directory = "src";
+          mountOptions = [ "x-gvfs-hide" ];
+        }
         {
           directory = "Downloads";
-          mountOptions = [ "x-gvfs-hide" ]; # hide it from COSMIC Files
+          mountOptions = [ "x-gvfs-hide" ];
         }
       ];
     };
