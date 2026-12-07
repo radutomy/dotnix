@@ -19,6 +19,7 @@ _: {
             "debug"
             "target"
             "__pycache__"
+            ".git"
           ];
         };
         folders.games = {
