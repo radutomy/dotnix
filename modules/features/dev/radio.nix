@@ -39,7 +39,10 @@ in
           interface-name = "radio-bridge";
         };
         bridge.stp = false;
-        ipv4.method = "disabled";
+        ipv4 = {
+          method = "manual";
+          address1 = "192.168.19.1/24";
+        };
         ipv6.method = "disabled";
       };
       radio-port.connection = {

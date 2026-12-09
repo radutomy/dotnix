@@ -7,6 +7,7 @@
       self.modules.nixos.nixqs-hardware
       self.modules.nixos.sunshine
       self.modules.nixos.radio-tailscale-pc
+      self.modules.nixos.tang-unlock
       self.modules.nixos.nixqs-config
     ];
   };
