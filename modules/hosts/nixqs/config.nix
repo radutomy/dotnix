@@ -16,6 +16,9 @@
       };
     };
 
+    # The USB Ethernet to the Pi is only for Tang at boot, with no DHCP on it
+    networking.networkmanager.unmanaged = [ "mac:4c:c5:d9:93:62:69" ];
+
     services = {
       tailscale.extraSetFlags = [ "--accept-routes" ];
       logind.settings.Login.HandleLidSwitch = "ignore";
