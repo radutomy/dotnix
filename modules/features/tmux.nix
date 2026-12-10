@@ -18,7 +18,7 @@ _: {
         programs.fish.interactiveShellInit = lib.mkAfter ''
           # One tmux client at a time: a new terminal or SSH login takes the session over (-D)
           if not set -q TMUX
-            if test -S "$SSH_AUTH_SOCK"; and test "$SSH_AUTH_SOCK" != ~/.ssh/agent.sock
+            if test -n "$SSH_AUTH_SOCK"; and test "$SSH_AUTH_SOCK" != ~/.ssh/agent.sock
               ln -sfn "$SSH_AUTH_SOCK" ~/.ssh/agent.sock
               and set -gx SSH_AUTH_SOCK ~/.ssh/agent.sock
             end
