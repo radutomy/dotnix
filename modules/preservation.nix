@@ -50,15 +50,15 @@
         # User data, hidden from COSMIC Files
         {
           directory = "dotnix";
-          mountOptions = [ "x-gvfs-hide" ];
+          mountOptions = [ "x-gvfs-hide" "x-gvfs-trash" ];
         }
         {
           directory = "src";
-          mountOptions = [ "x-gvfs-hide" ];
+          mountOptions = [ "x-gvfs-hide" "x-gvfs-trash" ];
         }
         {
           directory = "Downloads";
-          mountOptions = [ "x-gvfs-hide" ];
+          mountOptions = [ "x-gvfs-hide" "x-gvfs-trash" ];
         }
       ];
     };
