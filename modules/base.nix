@@ -41,6 +41,10 @@ in
     environment.systemPackages = [ pkgs.bubblewrap ];
     home-manager.useGlobalPkgs = true;
     nixpkgs.config.allowUnfree = true;
+    nixpkgs.overlays = [
+      inputs.claude-code.overlays.default
+      inputs.codex-cli.overlays.default
+    ];
     nix.settings = {
       warn-dirty = false;
       experimental-features = [
