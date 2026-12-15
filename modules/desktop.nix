@@ -1,4 +1,4 @@
-# Shared by every NixOS host with a graphical desktop (nixqs, nixpc, nixmi).
+# Shared by every NixOS host with a graphical desktop (nixqs, nixpc, nixmi)
 { self, ... }:
 let
   nixosImports = [
