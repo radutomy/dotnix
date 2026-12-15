@@ -30,6 +30,24 @@ _: {
     };
 
     services = {
+      # Hide wired headphone and display audio outputs, and shorten the speaker label
+      pipewire.wireplumber.extraConfig."51-audio-devices"."monitor.alsa.rules" = [
+        {
+          matches = [
+            {
+              "node.name" =
+                "~^alsa_output[.]pci-0000_00_1f[.]3-platform-sof_sdw[.]HiFi__(Headphones|HDMI[1-3])__sink$";
+            }
+          ];
+          actions.update-props."node.disabled" = true;
+        }
+        {
+          matches = [
+            { "node.name" = "alsa_output.pci-0000_00_1f.3-platform-sof_sdw.HiFi__Speaker__sink"; }
+          ];
+          actions.update-props."node.description" = "Built-in";
+        }
+      ];
       thermald = {
         enable = true;
         ignoreCpuidCheck = true;
