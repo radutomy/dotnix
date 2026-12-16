@@ -49,10 +49,6 @@ in
       power-profiles-daemon.enable = true;
       # Never sleep on the charger, even with the lid closed
       logind.settings.Login.HandleLidSwitchExternalPower = "ignore";
-      displayManager.autoLogin = {
-        enable = true;
-        user = "radu";
-      };
     };
 
     boot = {

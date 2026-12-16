@@ -1,6 +1,7 @@
 _: {
   flake.modules.nixos.nixpc-config = { lib, ... }: {
     networking.hostName = "nixpc";
+    services.displayManager.autoLogin.user = "radu";
     home-manager.users.radu = {
       tmux.layout = "desktop";
       # Both on workspace "1"; WezTerm first, so it takes the left side when tiled
