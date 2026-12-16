@@ -28,7 +28,7 @@ _: {
     users.users.radu.extraGroups = [ "pcap" ];
   };
 
-  flake.modules.homeManager.dev = { pkgs, ... }: {
+  flake.modules.homeManager.dev = { config, pkgs, ... }: {
     home.packages = with pkgs; [
       devenv
       lazysql
@@ -52,6 +52,8 @@ _: {
       enable = true;
       enableFishIntegration = true;
     };
+
+    home.sessionVariables.npm_config_userconfig = "${config.home.homeDirectory}/src/work/tokens/npmrc";
 
     xdg.configFile."teams-for-linux/config.json".text = builtins.toJSON {
       frame = false;
