@@ -1,4 +1,5 @@
 return {
+	-- TODO: (added 2026-12) once tmux 3.9 is out (built with images), replace markview with mddog (https://mddog.dev)
 	{ "OXY2DEV/markview.nvim" },
 	{ "mfussenegger/nvim-lint", opts = function(_, opts) opts.linters_by_ft.markdown = {} end },
 	{
