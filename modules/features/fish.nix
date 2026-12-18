@@ -2,6 +2,7 @@ _: {
   flake.modules.homeManager.fish = { pkgs, ... }: {
     programs = {
       fzf.enable = true;
+      nix-search-tv.enable = true;
 
       zoxide = {
         enable = true;
@@ -38,6 +39,8 @@ _: {
 
         interactiveShellInit = ''
           bind \ce 'clear; commandline -f repaint'
+          # Ctrl+S searches nix packages and options
+          bind \cs "nix-search-tv print | fzf --preview 'nix-search-tv preview {}'; commandline -f repaint"
           function __auto_ls --on-variable PWD
             lsd -F
           end
