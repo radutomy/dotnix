@@ -53,6 +53,10 @@ _: {
         ignoreCpuidCheck = true;
       };
       hardware.bolt.enable = true;
+      udev.extraRules = ''
+        ACTION=="add", SUBSYSTEM=="serio", KERNEL=="serio0", ATTR{power/wakeup}="disabled"
+        ACTION=="add", SUBSYSTEM=="i2c", KERNEL=="i2c-BLTP7853:00", ATTR{power/wakeup}="disabled"
+      '';
     };
   };
 }
