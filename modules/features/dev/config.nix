@@ -51,6 +51,7 @@ _: {
     programs.mise = {
       enable = true;
       enableFishIntegration = true;
+      globalConfig.settings.trusted_config_paths = [ "/" ];
     };
 
     home.sessionVariables.npm_config_userconfig = "${config.home.homeDirectory}/src/work/tokens/npmrc";
