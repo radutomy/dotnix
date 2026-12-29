@@ -11,15 +11,11 @@ _: {
         "sd_mod"
       ];
       kernelModules = [ "kvm-intel" ];
-      # TODO: (added 2026-10) boot without xe.enable_psr=0 and check the display for flicker or freezes; if it's fine, delete this line.
-      # The upstream PSR2 quirk matches b081, not the 358H's B390 (b080).
-      kernelParams = [ "xe.enable_psr=0" ];
     };
 
     hardware = {
       cpu.intel.updateMicrocode = true;
       bluetooth.enable = true;
-      firmware = [ pkgs.sof-firmware ];
       graphics = {
         enable = true;
         extraPackages = with pkgs; [
@@ -48,10 +44,7 @@ _: {
           actions.update-props."node.description" = "Built-in";
         }
       ];
-      thermald = {
-        enable = true;
-        ignoreCpuidCheck = true;
-      };
+      thermald.enable = true;
       hardware.bolt.enable = true;
       udev.extraRules = ''
         ACTION=="add", SUBSYSTEM=="serio", KERNEL=="serio0", ATTR{power/wakeup}="disabled"

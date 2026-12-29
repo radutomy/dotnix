@@ -25,7 +25,6 @@ _: {
           case $(<"$profile") in
             low-power) echo "Mode    Quiet" ;;
             balanced) echo "Mode    Smart" ;;
-            balanced-performance) echo "Mode    Balanced" ;;
             performance) echo "Mode    Performance" ;;
           esac
 
@@ -75,7 +74,7 @@ _: {
         disable=True
 
         [sensors]
-        show=Package id 0,Composite,iwlwifi_1 0,Left Fan,Right Fan,Battery
+        show=Package id 0,Composite,iwlwifi_1 0,Battery
         alias=Package id 0:CPU,Composite:NVMe,iwlwifi_1 0:WiFi
 
         [amp_power]
