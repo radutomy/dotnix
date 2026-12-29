@@ -6,6 +6,7 @@ _: {
       enable = true;
       settings = {
         disableStartupPopups = true;
+        update.method = "never";
         git.overrideGpg = true;
         git.diffRenderers = [
           {

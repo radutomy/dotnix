@@ -11,7 +11,7 @@ _: {
       (rustfmt.override { asNightly = true; })
 
       # Others
-      rustlings
+      # rustlings
     ];
   };
 }
