@@ -1,6 +1,6 @@
 -- Highlight every occurrence of the word under the cursor
 return {
-	"nvim-mini/mini.cursorword",
+	"nvim-mini/mini.nvim",
 	config = function()
 		require("mini.cursorword").setup()
 		vim.api.nvim_set_hl(0, "MiniCursorword", { link = "Visual" })

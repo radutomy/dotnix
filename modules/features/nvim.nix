@@ -11,10 +11,6 @@
       enable = true;
       ignoreBuildNotifications = true;
       configFiles = ../../nvim;
-      # TODO: (added 2026-12) remove once lazyvim-nix maps mini.cursorword to its nixpkgs package
-      plugins.mini-cursorword = ''
-        return { "nvim-mini/mini.cursorword", dir = "${pkgs.vimPlugins.mini-cursorword}" }
-      '';
       treesitterParsers = [ pkgs.vimPlugins.nvim-treesitter-parsers.fish ];
 
       extras = {
