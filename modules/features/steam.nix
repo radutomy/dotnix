@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.steam = { config, ... }: {
+  flake.modules.nixos.steam = { config, pkgs, ... }: {
     imports = [ inputs.nixos-steam.nixosModules.default ];
 
     programs = {
@@ -9,8 +9,10 @@
         localNetworkGameTransfers.openFirewall = true;
         client = {
           enable = true;
-          # Wizard of Legend
-          games."445980".compatTool = "proton_experimental";
+          # TODO: (added 2026-12) remove once nixos-steam sets pyproject = false in steam-config-apply
+          applyPackage =
+            (pkgs.callPackage "${inputs.nixos-steam}/pkgs/steam-config-apply" { }).overrideAttrs
+              { dontCheckPythonMetadata = true; };
           shortcuts = {
             GTA2 = {
               exe = "${config.users.users.radu.home}/.local/share/games/gta2/reG2-x86_64.AppImage";
