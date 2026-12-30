@@ -7,6 +7,7 @@ _: {
       settings = {
         disableStartupPopups = true;
         update.method = "never";
+        gui.separateStagedAndUnstagedFiles = false;
         git.overrideGpg = true;
         git.diffRenderers = [
           {
