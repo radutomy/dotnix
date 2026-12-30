@@ -12,15 +12,3 @@ update:
     nix flake update
     just switch
     -git commit -m 'flake.lock' -- flake.lock && git push
-
-codex-push:
-    ./scripts/codex-context.sh push
-
-codex-pull:
-    ./scripts/codex-context.sh pull
-
-claude-push:
-    ./scripts/claude-context.sh push
-
-claude-pull:
-    ./scripts/claude-context.sh pull
