@@ -35,10 +35,7 @@ _: {
       services = {
         xserver.videoDrivers = [ "nvidia" ];
 
-        thermald = {
-          enable = true;
-          ignoreCpuidCheck = true;
-        };
+        thermald.enable = true;
 
         # The Thunderbolt domain comes up at security level "user", so attached devices stay unauthorised until boltd approves them
         hardware.bolt.enable = true;

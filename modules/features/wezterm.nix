@@ -16,7 +16,6 @@ _: {
         window_close_confirmation = "NeverPrompt";
         adjust_window_size_when_changing_font_size = false;
         mux_enable_ssh_agent = false;
-        # swallow_mouse_click_on_window_focus = true;
         enable_tab_bar = false;
         keys = [
           {

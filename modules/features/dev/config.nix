@@ -32,7 +32,6 @@ _: {
     home.packages = with pkgs; [
       devenv
       lazysql
-      gcc
       mold
       ethtool
       usbutils
@@ -41,8 +40,6 @@ _: {
       ffmpeg
       buf # protobuf language server, used by nvim
       pkg-config
-      nodejs
-      pnpm
       nssTools
       teams-for-linux
       tesseract

@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.modules.nixos.dev = { pkgs, ... }: {
+  flake.modules.nixos.dev = {
     imports = [
       self.modules.nixos.gstreamer
       self.modules.nixos.dev-config

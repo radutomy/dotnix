@@ -15,14 +15,10 @@ _: {
 
     hardware = {
       cpu.intel.updateMicrocode = true;
-      bluetooth.enable = true;
-      graphics = {
-        enable = true;
-        extraPackages = with pkgs; [
-          intel-media-driver
-          vpl-gpu-rt
-        ];
-      };
+      graphics.extraPackages = with pkgs; [
+        intel-media-driver
+        vpl-gpu-rt
+      ];
     };
 
     services = {

@@ -43,11 +43,6 @@
       statix
     ];
 
-    xdg.dataFile."nvim/lazy/lazy.nvim" = {
-      source = pkgs.vimPlugins.lazy-nvim;
-      recursive = true;
-    };
-
     # Hide Home Manager's Neovim launcher.
     xdg.desktopEntries.nvim = {
       name = "Neovim";
