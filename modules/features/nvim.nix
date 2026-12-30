@@ -37,7 +37,6 @@
       vscode-json-languageserver
       marksman
       taplo
-      deadnix
       nil
       nixfmt
       statix

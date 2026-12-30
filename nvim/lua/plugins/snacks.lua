@@ -10,13 +10,6 @@ return {
 		words = { enabled = false },
 		explorer = { trash = false },
 		scroll = { animate = { duration = { step = 20, total = 120 } } },
-		lazygit = {
-			config = {
-				os = {
-					edit = [[nvim --server "$NVIM" --remote-send "<Cmd>close<CR><Cmd>edit {{filename}}<CR><Cmd>lua local l = vim.fn.system({ 'git', '-C', vim.fn.expand('%:p:h'), 'diff', '-U0', 'HEAD', '--', vim.fn.expand('%:p') }):match('\n@@ %S+ %+(%d+)') if l then vim.cmd(l) vim.cmd('normal! zz') end<CR>"]],
-				},
-			},
-		},
 		picker = {
 			win = { input = { keys = { ["<Esc>"] = { "close", mode = { "i", "n" } } } } },
 			formatters = { file = { filename_first = true } },

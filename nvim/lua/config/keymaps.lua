@@ -2,30 +2,12 @@
 
 -- F1 - Show signature help if inside function call, otherwise show hover docs
 vim.keymap.set("n", "<F1>", function()
-	local line = vim.api.nvim_get_current_line()
-	local col = vim.api.nvim_win_get_cursor(0)[2]
-	local before = line:sub(1, col + 1)
-	local parens = 0
-
-	for i = #before, 1, -1 do
-		local c = before:sub(i, i)
-		if c == ")" then
-			parens = parens - 1
-		elseif c == "(" then
-			parens = parens + 1
-			if parens > 0 then return vim.lsp.buf.signature_help() end
-		end
-	end
+	if vim.fn.searchpair("(", "", ")", "bcnW", "", vim.fn.line ".") > 0 then return vim.lsp.buf.signature_help() end
 	vim.lsp.buf.hover()
 end, { desc = "LSP documentation" })
 
--- F2 - next ERROR
-vim.keymap.set(
-	"n",
-	"<F2>",
-	function() vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR }) end,
-	{ desc = "Go to next error" }
-)
+-- F2 - Jump to next error
+vim.keymap.set("n", "<F2>", "]e", { remap = true, desc = "Go to next error" })
 
 -- F3/F4 - Show and copy the full file path / folder location
 for key, expr in pairs({ ["<F3>"] = "%:p", ["<F4>"] = "%:p:h" }) do
@@ -61,11 +43,10 @@ vim.keymap.set("n", "<S-CR>", "Ox<BS><ESC>", { desc = "󰌑 Insert line above" }
 vim.keymap.set("n", "f", "gcc", { remap = true, desc = "Comment line" })
 vim.keymap.set("x", "f", "gc", { remap = true, desc = "Comment selection" })
 
--- In normal and visual modes, Ctrl+C yanks either the current line (in normal mode)
--- or the selection (in visual mode) to the system clipboard, trimming leading and trailing whitespace
-vim.keymap.set({ "n", "x" }, "<C-c>", function()
-	vim.cmd('normal! "+' .. (vim.fn.mode() == "n" and "yy" or "y"))
-	vim.fn.setreg("+", vim.fn.getreg("+"):match "^%s*(.-)%s*$")
+vim.keymap.set("n", "<C-c>", '"+yil')
+vim.keymap.set("x", "<C-c>", function()
+	vim.cmd 'normal! "+y'
+	vim.fn.setreg("+", vim.trim(vim.fn.getreg "+"))
 end)
 
 vim.keymap.set("n", "<C-a>", "ggVG", { desc = "Select all text" })
@@ -73,12 +54,7 @@ vim.keymap.set("n", "<C-a>", "ggVG", { desc = "Select all text" })
 -- Navigation
 
 vim.keymap.set("n", "<Tab>", "<cmd>wincmd w<CR>", { desc = "Switch windows" })
-vim.keymap.set(
-	"n",
-	"<C-i>",
-	function() vim.api.nvim_feedkeys(vim.keycode "<C-i>", "n", false) end,
-	{ desc = "Forward in jumplist" }
-)
+vim.keymap.set("n", "<C-i>", "<C-i>", { desc = "Forward in jumplist" })
 
 vim.keymap.set({ "n", "t" }, "<C-space>", "<cmd>ToggleTerm<cr>", { desc = "Toggle Terminal" })
 
