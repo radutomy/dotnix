@@ -59,6 +59,7 @@
         "autotile": "false",
         "autotile_behavior": "PerWorkspace",
         "cursor_follows_focus": "true",
+        "cursor_shake_to_find": "false",
         "edge_snap_threshold": "10",
         "focus_follows_cursor_delay": "100",
         "input_default": "(\n    state: Enabled,\n    acceleration: Some((\n        profile: Some(Adaptive),\n        speed: -0.7,\n    )),\n)",
