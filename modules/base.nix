@@ -8,7 +8,6 @@ let
     self.modules.homeManager.nvim
     self.modules.homeManager.ssh
     self.modules.homeManager.tmux
-    self.modules.homeManager.yazi
   ];
 
   homePackages =
