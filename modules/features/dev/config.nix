@@ -57,6 +57,14 @@ _: {
       frame = false;
     };
 
-    programs.git.ignores = [ "mise.local.toml" ];
+    programs.git = {
+      ignores = [ "mise.local.toml" ];
+      includes = [
+        {
+          condition = "hasconfig:remote.*.url:*@*.ghe.com:*/**";
+          path = "~/src/work/tools/gitconfig";
+        }
+      ];
+    };
   };
 }
