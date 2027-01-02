@@ -43,10 +43,6 @@ in
     nixpkgs.overlays = [
       inputs.claude-code.overlays.default
       inputs.codex-cli.overlays.default
-      # TODO: (added 2026-12) remove once cosmic-ext-ctl's tests pass in nixpkgs
-      (_: prev: {
-        cosmic-ext-ctl = prev.cosmic-ext-ctl.overrideAttrs { doCheck = false; };
-      })
     ];
     nix.settings = {
       warn-dirty = false;
