@@ -8,11 +8,7 @@ _: {
     ];
 
     programs = {
-      direnv = {
-        enable = true;
-        enableFishIntegration = true;
-        nix-direnv.enable = true;
-      };
+      direnv.enable = true;
 
       # nix-ld: lets prebuilt binaries find a dynamic linker
       nix-ld.enable = true;
@@ -47,7 +43,6 @@ _: {
 
     programs.mise = {
       enable = true;
-      enableFishIntegration = true;
       globalConfig.settings.trusted_config_paths = [ "/" ];
     };
 

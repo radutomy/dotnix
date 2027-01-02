@@ -34,7 +34,6 @@ let
       popsicle # usb file flasher
       drawio
       abiword # word files
-      stremio-linux-shell # stremio player
     ];
 in
 {

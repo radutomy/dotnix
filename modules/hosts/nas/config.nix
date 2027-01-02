@@ -5,7 +5,6 @@
     age.identityPaths = [ "/var/lib/agenix/nas.agekey" ];
 
     boot = {
-      supportedFilesystems = [ "zfs" ];
       zfs.forceImportRoot = false;
       loader = {
         efi.canTouchEfiVariables = true;

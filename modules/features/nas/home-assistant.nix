@@ -26,7 +26,6 @@ _: {
             longitude = 0.1326012;
             elevation = 0;
             unit_system = "metric";
-            time_zone = "Europe/London";
             currency = "GBP";
             country = "GB";
           };

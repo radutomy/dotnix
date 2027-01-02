@@ -20,7 +20,6 @@ _: {
         kernelModules = [ "kvm-amd" ];
         extraModulePackages = [ config.boot.kernelPackages.nct6687d ];
         blacklistedKernelModules = [ "nct6683" ];
-        extraModprobeConfig = "options nct6687 force=1";
       };
 
       hardware = {

@@ -16,7 +16,7 @@
       };
       firefoxWithNetwork = pkgs.writeShellScript "firefox-with-network" ''
         ${lib.getExe' pkgs.networkmanager "nm-online"} -q --timeout=10 || true
-        exec ${config.programs.firefox.finalPackage}/bin/firefox
+        exec ${lib.getExe config.programs.firefox.finalPackage}
       '';
       firefoxEntry = pkgs.makeDesktopItem {
         name = "firefox-autostart";
@@ -31,7 +31,7 @@
       workspaceLayoutEntry = pkgs.makeDesktopItem {
         name = "cosmic-workspace-layout";
         desktopName = "COSMIC workspace layout";
-        exec = "${workspaceLayout}/bin/cosmic-workspace-layout";
+        exec = lib.getExe workspaceLayout;
         noDisplay = true;
       };
     in

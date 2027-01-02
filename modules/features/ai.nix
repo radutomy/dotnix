@@ -47,6 +47,7 @@ _: {
       claude-code = {
         enable = true;
         enableMcpIntegration = true;
+        mutableSettings = true;
         configDir = "${config.xdg.configHome}/claude";
         settings = {
           attribution.commit = "";

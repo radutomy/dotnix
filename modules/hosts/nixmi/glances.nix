@@ -1,6 +1,6 @@
 _: {
   flake.modules.nixos.nixmi-glances =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     let
       # Whole-laptop draw, power mode and the CPU power caps the firmware set for it
       power-panel = pkgs.writeShellApplication {
@@ -80,7 +80,7 @@ _: {
         [amp_power]
         enable=true
         refresh=2
-        command=${power-panel}/bin/power-panel
+        command=${lib.getExe power-panel}
       '';
     };
 }

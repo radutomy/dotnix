@@ -46,7 +46,7 @@ _: {
           "ui.key.menuAccessKey" = 0;
           "media.hardwaremediakeys.enabled" = false;
           "browser.ml.chat.enabled" = false;
-          "browser.ml.enabled" = false;
+          "browser.ml.enable" = false;
           "sidebar.revamp" = true;
           "sidebar.verticalTabs" = true;
           "browser.urlbar.quicksuggest.enabled" = false;
@@ -62,7 +62,6 @@ _: {
           "app.normandy.enabled" = false;
           "browser.aboutConfig.showWarning" = false;
           "browser.tabs.closeWindowWithLastTab" = false;
-          "extensions.pocket.enabled" = false;
           "toolkit.telemetry.enabled" = false;
           "datareporting.healthreport.uploadEnabled" = false;
 
