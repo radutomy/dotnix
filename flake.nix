@@ -54,8 +54,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixos-steam = {
-      url = "github:parzivale/nixos-steam";
+    steam-config = {
+      # TODO: (added 2027-01) drop the version once steam-config-nix settles down after 0.7
+      url = "github:different-name/steam-config-nix/v0.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

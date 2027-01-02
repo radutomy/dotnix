@@ -360,26 +360,6 @@
         "type": "github"
       }
     },
-    "nixos-steam": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792506821,
-        "narHash": "sha256-RggELlc2tmGaYr7JhIkvORo81G4C1iK23eIDJlB09EA=",
-        "owner": "parzivale",
-        "repo": "nixos-steam",
-        "rev": "7e42cdc64812fe05c41732f8d8ae607b47b78ef5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "parzivale",
-        "repo": "nixos-steam",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1798707818,
@@ -457,9 +437,9 @@
         "nix-index-database": "nix-index-database",
         "nixflix": "nixflix",
         "nixos-hardware": "nixos-hardware",
-        "nixos-steam": "nixos-steam",
         "nixpkgs": "nixpkgs",
-        "preservation": "preservation"
+        "preservation": "preservation",
+        "steam-config": "steam-config"
       }
     },
     "rust-analyzer-src": {
@@ -476,6 +456,27 @@
         "owner": "rust-lang",
         "ref": "nightly",
         "repo": "rust-analyzer",
+        "type": "github"
+      }
+    },
+    "steam-config": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798896994,
+        "narHash": "sha256-6FHHsMd3pjyPgKuVc+xuMMpmCNQddRsjkxWDDfBlpK4=",
+        "owner": "different-name",
+        "repo": "steam-config-nix",
+        "rev": "dafd7f8b5e3f8d15762cca7f03a0bc42be6f787c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "different-name",
+        "ref": "v0.7.0",
+        "repo": "steam-config-nix",
         "type": "github"
       }
     },

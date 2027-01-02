@@ -7,7 +7,7 @@
       ...
     }:
     let
-      steam = lib.getExe config.programs.steam.package;
+      steam = lib.getExe config.programs.steam-config.launcher;
       tv = pkgs.writeShellApplication {
         name = "sunshine-tv";
         runtimeInputs = [ pkgs.cosmic-randr ];
